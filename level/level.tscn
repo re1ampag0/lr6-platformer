@@ -1298,6 +1298,7 @@ position = Vector2(707, 400)
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_knmjc")
 autoplay = &"move"
+speed_scale = 1.6
 
 [node name="Platform2" parent="Platforms" unique_id=1983445271 instance=ExtResource("3")]
 position = Vector2(-28, 645)
@@ -1306,6 +1307,7 @@ position = Vector2(-28, 645)
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_frb4n")
 autoplay = &"move"
+speed_scale = 1.6
 
 [node name="PlatformStatic" type="StaticBody2D" parent="Platforms" unique_id=1152307674]
 z_index = -1
