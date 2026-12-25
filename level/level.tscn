@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://icddaryasunc" path="res://level/props/tree_1.webp" id="14"]
 [ext_resource type="PackedScene" uid="uid://dqqtj3x3ag4ot" path="res://level/spikes.tscn" id="14_kp5pi"]
 [ext_resource type="Texture2D" uid="uid://dea1a76o6b0ix" path="res://level/props/tree_2.webp" id="15"]
+[ext_resource type="PackedScene" uid="uid://dsdl88jpi1mdu" path="res://level/spring.tscn" id="15_b7y0n"]
 [ext_resource type="Texture2D" uid="uid://cqydct6vajobg" path="res://level/props/bush_1.webp" id="16"]
 [ext_resource type="Texture2D" uid="uid://co8bwstg3ea6x" path="res://level/props/rock_1.webp" id="17"]
 [ext_resource type="Material" uid="uid://djwm5nol3d801" path="res://level/props/wind_sway.tres" id="18"]
@@ -1334,6 +1335,9 @@ position = Vector2(120, 440)
 [node name="Spikes4" parent="Platforms" unique_id=296531081 instance=ExtResource("14_kp5pi")]
 position = Vector2(590, 376)
 scale = Vector2(1.3, 1.3)
+
+[node name="Spring" parent="Platforms" unique_id=1764205763 instance=ExtResource("15_b7y0n")]
+position = Vector2(295, 444)
 
 [node name="Enemies" type="Node" parent="." unique_id=455454062]
 
