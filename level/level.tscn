@@ -1330,7 +1330,7 @@ polygon = PackedVector2Array(-170.838, 7.9798, -90.8381, -15.201, 95.0401, -20.2
 
 [node name="Enemy2" parent="Enemies" unique_id=2047438601 instance=ExtResource("2")]
 z_index = 2
-position = Vector2(544, 355)
+position = Vector2(544, 160)
 
 [node name="Enemy3" parent="Enemies" unique_id=595315982 instance=ExtResource("2")]
 z_index = 2
