@@ -1353,6 +1353,12 @@ material = ExtResource("18")
 position = Vector2(587, 586)
 texture = ExtResource("14")
 
+[node name="T11" type="Sprite2D" parent="Trees" unique_id=1099080608]
+z_index = 1
+material = ExtResource("18")
+position = Vector2(430, 334)
+texture = ExtResource("14")
+
 [node name="T4" type="Sprite2D" parent="Trees" unique_id=851720730]
 z_index = 1
 material = ExtResource("18")
@@ -1405,6 +1411,12 @@ texture = ExtResource("15")
 z_index = 1
 material = ExtResource("18")
 position = Vector2(129, 588)
+texture = ExtResource("15")
+
+[node name="T12" type="Sprite2D" parent="Trees" unique_id=1666288151]
+z_index = 1
+material = ExtResource("18")
+position = Vector2(800, 580)
 texture = ExtResource("15")
 
 [node name="Bushes" type="Node" parent="." unique_id=152930488]
