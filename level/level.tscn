@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://crfy1osk1c1gc" path="res://level/props/ground_flowers_1.webp" id="20"]
 [ext_resource type="PackedScene" uid="uid://88d0kdso521j" path="res://level/glow_flower.tscn" id="20_kp5pi"]
 [ext_resource type="Texture2D" uid="uid://bvu4vgnc84r84" path="res://level/props/vine_1.webp" id="21"]
+[ext_resource type="PackedScene" uid="uid://rpodu1suvmxt" path="res://level/portal.tscn" id="21_b7y0n"]
 [ext_resource type="Texture2D" uid="uid://bu54lwrkcng25" path="res://level/props/vine_2.webp" id="22"]
 
 [sub_resource type="Animation" id="1"]
@@ -1746,3 +1747,6 @@ position = Vector2(535, 180)
 
 [node name="GlowFlower6" parent="." unique_id=1385187379 instance=ExtResource("20_kp5pi")]
 position = Vector2(200, 62)
+
+[node name="Portal" parent="." unique_id=1818490106 instance=ExtResource("21_b7y0n")]
+position = Vector2(-40, 88)
