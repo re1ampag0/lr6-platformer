@@ -1345,11 +1345,15 @@ position = Vector2(295, 444)
 
 [node name="Enemy2" parent="Enemies" unique_id=2047438601 instance=ExtResource("2")]
 z_index = 2
-position = Vector2(544, 355)
+position = Vector2(460, 355)
 
 [node name="Enemy3" parent="Enemies" unique_id=595315982 instance=ExtResource("2")]
 z_index = 2
 position = Vector2(492, 610)
+
+[node name="Enemy5" parent="Enemies" unique_id=1964319206 instance=ExtResource("2")]
+z_index = 2
+position = Vector2(700, 610)
 
 [node name="Enemy4" parent="Enemies" unique_id=317976145 instance=ExtResource("2")]
 z_index = 2
