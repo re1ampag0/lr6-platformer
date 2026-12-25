@@ -1340,6 +1340,9 @@ position = Vector2(395, 53)
 
 [node name="ParallaxBackground" parent="." unique_id=287431996 instance=ExtResource("7")]
 
+[node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground" unique_id=1353578962]
+color = Color(0.7019608, 0.4509804, 0.6, 1)
+
 [node name="Trees" type="Node" parent="." unique_id=1304587319]
 
 [node name="T1" type="Sprite2D" parent="Trees" unique_id=1471294484]
@@ -1721,3 +1724,6 @@ z_index = -2
 position = Vector2(72, 639)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2030033666]
+color = Color(0.72156864, 0.6, 0.7490196, 1)
