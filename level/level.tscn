@@ -19,7 +19,9 @@
 [ext_resource type="Material" uid="uid://djwm5nol3d801" path="res://level/props/wind_sway.tres" id="18"]
 [ext_resource type="Texture2D" uid="uid://c5xpotfxdi0ms" path="res://level/props/fern_1.webp" id="19"]
 [ext_resource type="Texture2D" uid="uid://crfy1osk1c1gc" path="res://level/props/ground_flowers_1.webp" id="20"]
+[ext_resource type="PackedScene" uid="uid://88d0kdso521j" path="res://level/glow_flower.tscn" id="20_kp5pi"]
 [ext_resource type="Texture2D" uid="uid://bvu4vgnc84r84" path="res://level/props/vine_1.webp" id="21"]
+[ext_resource type="PackedScene" uid="uid://rpodu1suvmxt" path="res://level/portal.tscn" id="21_b7y0n"]
 [ext_resource type="Texture2D" uid="uid://bu54lwrkcng25" path="res://level/props/vine_2.webp" id="22"]
 
 [sub_resource type="Animation" id="1"]
@@ -1345,7 +1347,7 @@ position = Vector2(295, 444)
 
 [node name="Enemy2" parent="Enemies" unique_id=2047438601 instance=ExtResource("2")]
 z_index = 2
-position = Vector2(460, 355)
+position = Vector2(460, 160)
 
 [node name="Enemy3" parent="Enemies" unique_id=595315982 instance=ExtResource("2")]
 z_index = 2
@@ -1361,12 +1363,21 @@ position = Vector2(395, 53)
 
 [node name="ParallaxBackground" parent="." unique_id=287431996 instance=ExtResource("7")]
 
+[node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground" unique_id=1353578962]
+color = Color(0.7019608, 0.4509804, 0.6, 1)
+
 [node name="Trees" type="Node" parent="." unique_id=1304587319]
 
 [node name="T1" type="Sprite2D" parent="Trees" unique_id=1471294484]
 z_index = 1
 material = ExtResource("18")
 position = Vector2(587, 586)
+texture = ExtResource("14")
+
+[node name="T11" type="Sprite2D" parent="Trees" unique_id=1099080608]
+z_index = 1
+material = ExtResource("18")
+position = Vector2(430, 334)
 texture = ExtResource("14")
 
 [node name="T4" type="Sprite2D" parent="Trees" unique_id=851720730]
@@ -1421,6 +1432,12 @@ texture = ExtResource("15")
 z_index = 1
 material = ExtResource("18")
 position = Vector2(129, 588)
+texture = ExtResource("15")
+
+[node name="T12" type="Sprite2D" parent="Trees" unique_id=1666288151]
+z_index = 1
+material = ExtResource("18")
+position = Vector2(800, 580)
 texture = ExtResource("15")
 
 [node name="Bushes" type="Node" parent="." unique_id=152930488]
@@ -1742,3 +1759,27 @@ z_index = -2
 position = Vector2(72, 639)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("17")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2030033666]
+color = Color(0.72156864, 0.6, 0.7490196, 1)
+
+[node name="GlowFlower" parent="." unique_id=2026185405 instance=ExtResource("20_kp5pi")]
+position = Vector2(220, 626)
+
+[node name="GlowFlower2" parent="." unique_id=593393924 instance=ExtResource("20_kp5pi")]
+position = Vector2(215, 440)
+
+[node name="GlowFlower3" parent="." unique_id=1474361870 instance=ExtResource("20_kp5pi")]
+position = Vector2(100, 308)
+
+[node name="GlowFlower4" parent="." unique_id=1839940382 instance=ExtResource("20_kp5pi")]
+position = Vector2(660, 372)
+
+[node name="GlowFlower5" parent="." unique_id=1426898158 instance=ExtResource("20_kp5pi")]
+position = Vector2(535, 180)
+
+[node name="GlowFlower6" parent="." unique_id=1385187379 instance=ExtResource("20_kp5pi")]
+position = Vector2(200, 62)
+
+[node name="Portal" parent="." unique_id=1818490106 instance=ExtResource("21_b7y0n")]
+position = Vector2(-40, 88)

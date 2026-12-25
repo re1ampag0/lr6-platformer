@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://rpodu1suvmxt"]
+
+[ext_resource type="Script" path="res://level/portal.gd" id="1"]
+
+[sub_resource type="Gradient" id="1"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.3, 0.9, 1, 0.9, 0.3, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="2"]
+gradient = SubResource("1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="3"]
+radius = 20.0
+
+[node name="Portal" type="Area2D"]
+z_index = 2
+collision_layer = 0
+monitorable = false
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 1)
+texture = SubResource("2")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(0.3, 0.9, 1, 1)
+texture = SubResource("2")
+texture_scale = 4.0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("3")
+
+[node name="Message" type="Label" parent="."]
+visible = false
+offset_left = -80.0
+offset_top = -60.0
+offset_right = 80.0
+offset_bottom = -37.0
+text = "Уровень пройден!"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
