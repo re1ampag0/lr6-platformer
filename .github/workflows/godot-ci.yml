@@ -1,0 +1,62 @@
+# название, которое видно во вкладке Actions
+name: godot-ci
+
+# когда запускать: после каждого push в main или вручную кнопкой Run workflow
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# сборки идут по очереди, чтобы два релиза не создавались одновременно
+# queue: max сохраняет все ожидающие сборки, а не только последнюю
+concurrency:
+  group: godot-ci
+  queue: max
+
+# версия движка, та же, что стоит у нас
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  export-game:
+    name: Export game
+    # релизы делаем только из main, даже при ручном запуске
+    if: github.ref == 'refs/heads/main'
+    # чистая машина GitHub с Ubuntu
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # право создавать релизы
+    permissions:
+      contents: write
+
+    steps:
+      # скачиваем проект вместе со звуками из LFS
+      - name: Checkout source code
+        uses: actions/checkout@v6
+        with:
+          lfs: true
+
+      # скачиваем Godot и шаблоны экспорта, собираем игру по export_presets.cfg
+      # archive_output упаковывает сборку в zip, cache хранит Godot между запусками
+      - name: Godot Export
+        id: export
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+          relative_project_path: ./
+          archive_output: true
+          cache: true
+
+      # создаём релиз и прикладываем к нему архив с игрой
+      # номер версии берём из номера запуска, поэтому он не повторяется
+      # если архива нет, сборка завершится с ошибкой
+      - name: Create release
+        uses: ncipollo/release-action@v1.21.0
+        with:
+          token: ${{ secrets.GH_TOKEN }}
+          tag: v1.0.${{ github.run_number }}
+          commit: ${{ github.sha }}
+          generateReleaseNotes: true
+          artifactErrorsFailBuild: true
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*
